@@ -30,7 +30,7 @@ parser = StrOutputParser()
 chain = prompt1 | model | parser | prompt2 | model | parser
 
 config = {
-    "run_name": "Sequential LLM APP",
+    "run_name": "Sequential Chain",
     "tags": ["llm app", "report generation", "summarization"],
     "metadata": {
         "model": "llama3.2",
@@ -39,7 +39,7 @@ config = {
 }
 
 result = chain.invoke(
-    {"topic": "Unemployment in India"},
+    {"topic": "Unemployment in Pakistan"},
     config=config
 )
 
