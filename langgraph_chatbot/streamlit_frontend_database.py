@@ -4,6 +4,13 @@ from langgraph_database_backend import chatbot, retrieve_all_threads
 from langchain_core.messages import HumanMessage
 import uuid
 import re
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load .env from the current project folder
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(env_path, override=True)
 
 
 # ******************** Utility Functions ********************
@@ -174,9 +181,11 @@ for thread_id in st.session_state['chat_threads'][::-1]:
 # ******************** Configuration ********************
 
 CONFIG = {
-    'configurable': {
+    'configurable': {'thread_id': st.session_state['thread_id']},
+    'metadata': {
         'thread_id': st.session_state['thread_id']
-    }
+    },
+    'run_name': "chat_turn",
 }
 
 
